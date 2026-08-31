@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>TETRIS</h1>
+            <div class="score-info">
+                <div class="score">Pontuação: <span id="score">0</span></div>
+                <div class="level">Nível: <span id="level">1</span></div>
+                <div class="lines">Linhas: <span id="lines">0</span></div>
+            </div>
+        </div>
+        
+        <div class="game-board">
+            <div class="left-panel">
+                <div class="next-piece">
+                    <h3>Próxima Peça</h3>
+                    <canvas id="next-canvas" width="80" height="80"></canvas>
+                </div>
+                
+                <div class="high-scores">
+                    <h3>Melhores Pontuações</h3>
+                    <ol id="high-scores-list">
+                        <li>Carregando...</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="main-game">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div class="game-over-screen" id="game-over-screen" style="display: none;">
+                    <h2>GAME OVER</h2>
+                    <p>Sua pontuação: <span id="final-score">0</span></p>
+                    <input type="text" id="player-name" placeholder="Digite seu nome" maxlength="10">
+                    <button id="save-score-btn">Salvar Pontuação</button>
+                    <button id="restart-btn">Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h3>Controles:</h3>
+            <ul>
+                <li><kbd>←</kbd> <kbd>→</kbd> Mover</li>
+                <li><kbd>↓</kbd> Acelerar descida</li>
+                <li><kbd>↑</kbd> ou <kbd>Space</kbd> Rotacionar</li>
+                <li><kbd>P</kbd> Pausar</li>
+                <li><kbd>R</kbd> Reiniciar</li>
+            </ul>
+        </div>
+        
+        <div class="mobile-controls">
+            <div class="control-row">
+                <button id="rotate-btn">↻</button>
+                <button id="down-btn">↓</button>
+            </div>
+            <div class="control-row">
+                <button id="left-btn">←</button>
+                <button id="right-btn">→</button>
+            </div>
+            <div class="control-row">
+                <button id="pause-btn">⏸</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
